@@ -65,22 +65,20 @@ export function derive(x: Extraction) {
   };
 }
 
+
 export async function listInvoices(limit = 500): Promise<InvoiceRecord[]> {
   const q = await db();
 
   const result = await q(
-    `SELECT id, filename, status, current_database() AS db
+    `SELECT ${COLS}
      FROM public.invoices
-     ORDER BY id DESC`
+     ORDER BY id DESC
+     LIMIT ${Math.min(limit, 1000)}`
   );
 
-  console.log("DIAGNOSTIC ALL INVOICES:", JSON.stringify(result));
+  console.log("FULL INVOICE LIST:", result.length);
 
-  return result.map((r) => ({
-    ...r,
-    id: Number(r.id),
-    doc_text: null,
-  })) as InvoiceRecord[];
+  return result.map((r) => row(r));
 }
 export async function getInvoice(id: number): Promise<InvoiceRecord | null> {
   const q = await db();
