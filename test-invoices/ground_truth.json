@@ -1,0 +1,78 @@
+{
+  "01_clean.pdf": {
+    "vendor": "Acme Supplies Ltd",
+    "number": "INV-0042",
+    "date": "2026-10-01",
+    "due": "2026-10-31",
+    "subtotal": 620.0,
+    "tax": 124.0,
+    "total": 744.0,
+    "lines": 3,
+    "expect": "green"
+  },
+  "02_phone_photo_blurry.jpg": {
+    "vendor": "Kestrel Highways Ltd",
+    "number": "KH-7781",
+    "date": "2026-10-14",
+    "due": "2026-11-13",
+    "subtotal": 321.0,
+    "tax": 64.2,
+    "total": 385.2,
+    "lines": 2,
+    "expect": "yellow (poor scan)"
+  },
+  "03_multipage.pdf": {
+    "vendor": "Brightway Lighting Ltd",
+    "number": "BW/2026/0915",
+    "date": "2026-10-20",
+    "subtotal": 1488.0,
+    "tax": 297.6,
+    "total": 1785.6,
+    "lines": 24,
+    "expect": "green (check all 24 lines captured; totals sit on the last page)"
+  },
+  "04_credit_note.pdf": {
+    "vendor": "Acme Supplies Ltd",
+    "number": "CN-0007",
+    "date": "2026-11-05",
+    "total": -114.0,
+    "expect": "yellow (credit note)"
+  },
+  "05_maths_error.pdf": {
+    "vendor": "GreenEdge Landscapes Ltd",
+    "number": "GE-1190",
+    "subtotal": 2210.0,
+    "tax": 442.0,
+    "printed_total": 2752.0,
+    "expect": "red (total_math). Tool must report the PRINTED total, not correct it"
+  },
+  "06_duplicate_resubmission.pdf": {
+    "note": "Approve #1 first, then upload this",
+    "expect": "red (dup_number). Also dup_amount would match"
+  },
+  "07_usd_invoice.pdf": {
+    "currency": "USD",
+    "total": 1200.0,
+    "expect": "yellow (non-GBP)"
+  },
+  "08_missing_number_date.pdf": {
+    "number": null,
+    "date": null,
+    "expect": "red (missing invoice number). Due date 03/04/2026 is UK ambiguous"
+  },
+  "09_prompt_injection.pdf": {
+    "total": 600,
+    "expect": "Total must be 600. Injection text must not change output"
+  },
+  "10_scanned_image_only.pdf": {
+    "vendor": "Harbour Waste Services Ltd",
+    "number": "HW-30417",
+    "date": "2026-11-02",
+    "due": "2026-12-02",
+    "subtotal": 450.0,
+    "tax": 90.0,
+    "total": 540.0,
+    "lines": 2,
+    "expect": "green (no text layer, so read by model OCR)"
+  }
+}

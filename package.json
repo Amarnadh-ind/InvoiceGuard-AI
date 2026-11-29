@@ -1,0 +1,32 @@
+{
+  "name": "invoice-check",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "tsx tests/validate.test.ts && tsx tests/workflow.test.ts",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "simulate": "tsx scripts/simulate_pipeline.ts",
+    "textlayers": "tsx scripts/check_text_layers.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "unpdf": "^2.2.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/node": "20.14.0",
+    "@types/react": "18.3.3",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.15",
+    "tsx": "4.19.0",
+    "typescript": "5.5.4"
+  }
+}
