@@ -69,22 +69,18 @@ export async function listInvoices(limit = 500): Promise<InvoiceRecord[]> {
   const q = await db();
 
   const result = await q(
-    `SELECT current_database() AS db,
-            current_user AS db_user,
-            ${COLS}
+    `SELECT id, filename, status, current_database() AS db
      FROM public.invoices
-     ORDER BY id DESC
-     LIMIT ${Math.min(limit, 1000)}`
+     ORDER BY id DESC`
   );
 
-  console.log("SINGLE QUERY RESULT:", result.map(r => ({
-    id: r.id,
-    status: r.status,
-    decided_by: r.decided_by,
-    db: r.db
-  })));
+  console.log("DIAGNOSTIC ALL INVOICES:", JSON.stringify(result));
 
-  return result.map((r) => row(r));
+  return result.map((r) => ({
+    ...r,
+    id: Number(r.id),
+    doc_text: null,
+  })) as InvoiceRecord[];
 }
 export async function getInvoice(id: number): Promise<InvoiceRecord | null> {
   const q = await db();
