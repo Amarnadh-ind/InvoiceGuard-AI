@@ -140,7 +140,7 @@ export async function decide(id: number, a: { decision: "approved" | "rejected";
 }
 
 export function stats(list: InvoiceRecord[]) {
-  const isDup = (r: InvoiceRecord) => r.checks.some((c) => c.id.startsWith("dup_") && c.severity === "fail");
+  const isDup = (r: InvoiceRecord) => (r.checks ?? []).some((c) => c.id.startsWith("dup_") && c.severity === "fail");
   return {
     total: list.length,
     pending: list.filter((r) => r.status === "pending").length,
