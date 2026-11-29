@@ -1,8 +1,8 @@
-# InvoiceGuard AI: <SONTEM SAI AMARNADH>
+# InvoiceGuard AI: SONTEM SAI AMARNADH
 
 A small web tool for a council accounts team. A clerk uploads a supplier invoice (PDF, JPG or PNG), sees the extracted fields next to the original, and gets a **green / yellow / red** verdict that explains exactly why. It never approves or pays anything by itself.
 
-**Live link:** <ADD AFTER DEPLOYING> | **Status of this README:** results below are from tests I actually ran; anything not run is marked **NOT RUN**.
+**Live link:** <https://invoiceguard-ai-murex.vercel.app> | **Status of this README:** results below are from tests I actually ran; anything not run is marked **NOT RUN**.
 
 ## The problem, in my words
 Staff retype hundreds of invoices a week and last month one was paid twice. Reading an invoice is the easy part, because a modern model does it well. The hard part is **trust**: a clerk who can't tell which 1% of fields is wrong will either re-check everything (no time saved) or nothing (errors and duplicates get paid). So the tool is built around three questions: what did the AI read, can I verify it, and is this a duplicate or inconsistent?
@@ -12,6 +12,7 @@ I had no access to the council, so **none of my questions have answers**. I did 
 
 ## Assumptions I made
 UK council, GBP default, English invoices, one invoice per file, no login (a typed approver name), no PO matching, no payment integration, 2-decimal currencies, synthetic test data only. Full list in the Q&A note. **Do not upload real council invoices to this demo.** The Gemini free tier is not suitable for real personal or financial data (see the Q&A note).
+The deployed dashboard also contains synthetic INR test invoices used to demonstrate extraction, validation, approval, rejection, and duplicate detection. These are demonstration records, not real council invoices.
 
 ## What I built and how to run it
 
@@ -61,10 +62,16 @@ Regenerate the synthetic invoices: `pip install reportlab pillow && python scrip
 | `GEMINI_MODEL` | no | Override the default `gemini-2.5-flash` |
 
 ### Database setup (Neon)
-1. Create a free project at neon.tech. 2. Copy the connection string (it ends `?sslmode=require`). 3. Put it in `DATABASE_URL`. The `invoices` table and its unique indexes are created automatically on the first request. Decisions persist across restarts and deployments.
+1. Create a free project at [Neon](https://neon.tech).
+2. Copy the database connection string (it should include `?sslmode=require`).
+3. Add it to the `DATABASE_URL` environment variable.
+
+The `invoices` table and its unique indexes are created automatically on the first request. Decisions persist across restarts and deployments.
 
 ### Deploy (Vercel Hobby)
-Push to GitHub, import the repo in Vercel, add `GEMINI_API_KEY` and `DATABASE_URL` under Environment Variables, deploy. Then upload one of the files in `test-invoices/` to confirm. **I have not deployed this myself.** Hobby plans are for non-commercial use and have request-body (about 4.5 MB) and duration limits, which is why uploads are capped at 4 MB.
+The application is deployed on Vercel and uses Neon PostgreSQL for persistent database storage. The production deployment uses the `GEMINI_API_KEY` and `DATABASE_URL` environment variables configured in Vercel.
+The application is available at: https://invoiceguard-ai-murex.vercel.app
+Uploads are capped at 4 MB to stay within the platform's request-body limits.
 
 ## How I checked it works
 Full detail in [VERIFICATION_LOG.md](VERIFICATION_LOG.md). Summary of what I actually ran:
@@ -97,4 +104,6 @@ I used ChatGPT and AI coding tools to help with coding, debugging, and testing d
 ## What I'd do next with more time
 Supplier master list and bank-detail change alerts; PO matching; SSO and roles; second approver above a value threshold; payment-system export; a risk-sorted inbox; a larger labelled test set to measure field accuracy and tune confidence thresholds; a data-protection review and a paid, no-training, UK/EU-hosted model.
 
-## Demo: <link to a 3-5 minute video>
+## Demo Video
+
+[Watch the InvoiceGuard AI demonstration](https://drive.google.com/file/d/1IMfWg8hOXLAbYnGfbtgpWmMx8vekYTNB/view?usp=drive_link)
