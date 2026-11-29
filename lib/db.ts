@@ -86,7 +86,26 @@ export async function listInvoices(limit = 500): Promise<InvoiceRecord[]> {
 
   return result.map((r) => row(r));
 }
-export async function insertInvoice(a: { filename: string; file_hash: string; extraction: Extraction; checks: Check[]; traffic: Status; doc_text: string }): Promise<number> {
+export async function getInvoice(id: number): Promise<InvoiceRecord | null> {
+  const q = await db();
+  const result = await q(
+    `SELECT ${COLS}, doc_text
+     FROM public.invoices
+     WHERE id = $1
+     LIMIT 1`,
+    [id]
+  );
+  return result.length > 0 ? row(result[0], true) : null;
+}
+
+export async function insertInvoice(a: {
+  filename: string;
+  file_hash: string;
+  extraction: Extraction;
+  checks: Check[];
+  traffic: Status;
+  doc_text: string;
+}): Promise<number> {
   const q = await db(), d = derive(a.extraction);
   const r = await q(
     `INSERT INTO public.invoices (filename, file_hash, traffic, extraction, checks, doc_text, vendor, invoice_number, vendor_key, number_key, currency, total_minor, invoice_date)
